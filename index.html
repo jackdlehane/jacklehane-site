@@ -2,16 +2,10 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Jack Lehane</title>
 <style>
-/* VOICE occasion: a late-90s personal homepage
-   IDEA an old browser window on a teal desktop, password dialog first
-   PICTURE the browser window itself, with title bar, menus, toolbar and address bar
-   COLOUR teal desktop #008080, grey chrome #c0c0c0, navy title bar, white page, link blue
-   TYPE Times New Roman page, Tahoma/Verdana chrome
-   LAYOUT laptop: window centred up to 900px; phone: window fills the screen with a thin desktop edge */
 :root{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:#008080;color:#000;font:13px Tahoma,Verdana,Geneva,sans-serif;overflow-x:clip;padding:max(3vw,8px);padding-left:max(3vw,8px,env(safe-area-inset-left,0px));padding-right:max(3vw,8px,env(safe-area-inset-right,0px))}
+body{margin:0;background:#008080;color:#000;font:13px Tahoma,Verdana,Geneva,sans-serif;overflow-x:clip;padding:max(3vw,8px)}
 .win{max-width:900px;margin:0 auto;background:#c0c0c0;border:2px solid;border-color:#fff #404040 #404040 #fff;box-shadow:1px 1px 0 #000;display:flex;flex-direction:column;min-height:calc(100% - 4px)}
 .title{background:linear-gradient(90deg,#000080,#1084d0);color:#fff;font-weight:bold;padding:4px 6px;display:flex;justify-content:space-between;align-items:center;gap:8px}
 .title span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -19,69 +13,124 @@ body{margin:0;background:#008080;color:#000;font:13px Tahoma,Verdana,Geneva,sans
 .menu{display:flex;gap:14px;padding:3px 8px;flex-wrap:wrap}
 .menu u{text-decoration:none}.menu u::first-letter{text-decoration:underline}
 .tools{display:flex;gap:4px;padding:4px 6px;border-top:1px solid #fff;border-bottom:1px solid #808080;flex-wrap:wrap}
-.tb{padding:3px 10px;border:1px solid transparent}.tb:hover{border-color:#fff #808080 #808080 #fff}
+.tb{padding:3px 10px;border:1px solid transparent;background:none;font:inherit;color:inherit;cursor:default}
+button.tb{cursor:pointer}.tb:hover{border-color:#fff #808080 #808080 #fff}
 .addr{display:flex;align-items:center;gap:6px;padding:4px 6px;border-top:1px solid #fff}
-.addr .f{flex:1;background:#fff;border:2px solid;border-color:#808080 #fff #fff #808080;padding:2px 4px;font:13px Tahoma,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.view{flex:1;margin:0 4px;background:#fff;border:2px solid;border-color:#808080 #fff #fff #808080;padding:18px clamp(14px,3vw,32px) 28px;font:16px/1.4 "Times New Roman",Times,serif;overflow-x:hidden}
+.addr .f{flex:1;background:#fff;border:2px solid;border-color:#808080 #fff #fff #808080;padding:2px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.view{flex:1;margin:0 4px;background:#fff;border:2px solid;border-color:#808080 #fff #fff #808080;padding:18px clamp(14px,3vw,32px) 28px;font:16px/1.4 "Times New Roman",Times,serif;overflow-x:hidden;position:relative}
 .status{display:flex;justify-content:space-between;gap:8px;padding:3px 6px;font-size:12px}
-.status span{border:1px solid;border-color:#808080 #fff #fff #808080;padding:1px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.view h1{font-size:34px;margin:0 0 2px;font-weight:bold}
-.view h2{font-size:22px;margin:14px 0 8px}
-.view a{color:#0000ee}.view a:visited{color:#551a8b}
-.view hr{border:0;border-top:1px solid #808080;border-bottom:1px solid #fff;box-shadow:0 1px 0 #c0c0c0;margin:18px 0}
-.loc{margin:0 0 14px;font-style:italic}
-.mission{font-size:19px;max-width:34em}
-.scroll{overflow-x:auto}
-table{border-collapse:collapse;border-color:#808080;width:100%}
-@media(max-width:600px){.nw{white-space:normal}.view{font-size:15px}}
-th{background:#c0c0c0;text-align:left}
-td{vertical-align:top}.nw{white-space:nowrap}
-.small{font-size:14px;color:#333;max-width:44em}
-.b95{font:13px Tahoma,Verdana,sans-serif;background:#c0c0c0;color:#000;padding:6px 16px;border:2px solid;border-color:#fff #404040 #404040 #fff;box-shadow:1px 1px 0 #000;cursor:pointer;min-height:32px}
+.status span{border:1px solid;border-color:#808080 #fff #fff #808080;padding:1px 6px;white-space:nowrap}
+.b95{font:13px Tahoma,Verdana,sans-serif;background:#c0c0c0;color:#000;padding:6px 16px;border:2px solid;border-color:#fff #404040 #404040 #fff;box-shadow:1px 1px 0 #000;cursor:pointer;min-height:32px;min-width:80px}
 .b95:active{border-color:#404040 #fff #fff #404040}
 .b95:focus-visible{outline:1px dotted #000;outline-offset:-5px}
-.gate{display:flex;align-items:center;justify-content:center;min-height:320px;font-family:Tahoma,Verdana,sans-serif}
+.gate{display:flex;align-items:center;justify-content:center;min-height:360px;font-family:Tahoma,Verdana,sans-serif}
 .dlg{width:min(380px,100%);background:#c0c0c0;border:2px solid;border-color:#fff #404040 #404040 #fff;box-shadow:1px 1px 0 #000}
 .dlg .title{font-size:13px}
-.dlg form{padding:14px;display:grid;gap:10px;font-size:13px}
+.dlg form,.dlg .body{padding:14px;display:grid;gap:10px;font-size:13px}
 .dlg label{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:center}
 .dlg input{font:16px Tahoma,sans-serif;padding:3px 4px;border:2px solid;border-color:#808080 #fff #fff #808080;background:#fff;width:100%}
 .dlg .row{display:flex;justify-content:flex-end;gap:8px}
-.err{color:#a00000;min-height:1.2em;margin:0}
-.key{width:32px;height:32px;flex:none}
+.dlg .msg{display:flex;gap:12px;align-items:center;font-size:15px}
+.icon{width:32px;height:32px;flex:none}
+.hide{display:none!important}
+/* the stencil */
+.stage{display:flex;flex-direction:column;align-items:center;gap:10px;padding-top:10px}
+.stencil{appearance:none;border:0;background:#f3ead8;padding:18px;cursor:pointer;box-shadow:3px 3px 0 #000;outline:2px solid #000;transition:transform .15s}
+.stencil:hover,.stencil:focus-visible{transform:rotate(-1.5deg) scale(1.02)}
+.stencil img{display:block;width:min(300px,70vw);height:auto;filter:grayscale(1) contrast(900%) brightness(1.15);mix-blend-mode:multiply}
+.stencil .fallback{display:none;width:min(300px,70vw);aspect-ratio:3/4;place-content:center;text-align:center;font:900 clamp(44px,12vw,78px)/.9 Stencil,"Stencil Std",Impact,"Arial Black",sans-serif;letter-spacing:.04em;color:#111}
+.stencil.noimg img{display:none}.stencil.noimg .fallback{display:grid}
+.cap{font:italic 15px "Times New Roman",serif;color:#333}
+.blink{animation:b 1s steps(2) infinite}@keyframes b{to{visibility:hidden}}
+/* the poem */
+.poem h1{font-size:30px;margin:0 0 2px}
+.poem .by{margin:0 0 18px;font-style:italic}
+.poem p{margin:0 0 16px;font-size:18px;line-height:1.55}
+.poem .src{font-size:13px;color:#555;margin-top:22px}
+.poem a{color:#0000ee}
+@media(max-width:600px){.poem p{font-size:16px}}
 </style>
 </head><body>
 
 <div class="win">
-<div class="title"><span>Jack Lehane</span><div class="ctl"><i>_</i><i>□</i><i>x</i></div></div>
+<div class="title"><span id="wt">Jack Lehane</span><div class="ctl"><i>_</i><i>□</i><i>x</i></div></div>
 <div class="menu"><u>File</u><u>Edit</u><u>View</u><u>Favorites</u><u>Tools</u><u>Help</u></div>
-<div class="tools"><span class="tb">&larr; Back</span><span class="tb">Forward &rarr;</span><span class="tb">Stop</span><span class="tb">Refresh</span><span class="tb">Home</span></div>
-<div class="addr">Address <span class="f">http://www.jacklehane.com/</span></div>
+<div class="tools"><button class="tb" id="back" type="button">&larr; Back</button><span class="tb">Forward &rarr;</span><span class="tb">Stop</span><span class="tb">Refresh</span><button class="tb" id="home" type="button">Home</button></div>
+<div class="addr">Address <span class="f" id="url">http://www.jacklehane.com/</span></div>
 <div class="view" id="view">
-<div class="gate"><div class="dlg" role="dialog" aria-labelledby="dt">
-<div class="title"><span id="dt">Enter Network Password</span><div class="ctl"><i>x</i></div></div>
+
+<!-- 1. fake password -->
+<div class="gate" id="s1"><div class="dlg" role="dialog" aria-labelledby="t1">
+<div class="title"><span id="t1">Enter Network Password</span><div class="ctl"><i>x</i></div></div>
 <form id="pw">
-<div style="display:flex;gap:10px;align-items:flex-start"><svg class="key" viewBox="0 0 32 32"><circle cx="10" cy="16" r="7" fill="#e8c000" stroke="#000"/><circle cx="10" cy="16" r="2.5" fill="#c0c0c0" stroke="#000"/><path d="M17 14h13v4h-3v4h-3v-4h-7z" fill="#e8c000" stroke="#000"/></svg><p style="margin:0">Please type your password to enter this site.</p></div>
-<label for="p">Password <input id="p" type="password" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" autofocus></label>
-<p class="err" id="err"></p>
+<div class="msg"><svg class="icon" viewBox="0 0 32 32" aria-hidden="true"><circle cx="10" cy="16" r="7" fill="#e8c000" stroke="#000"/><circle cx="10" cy="16" r="2.5" fill="#c0c0c0" stroke="#000"/><path d="M17 14h13v4h-3v4h-3v-4h-7z" fill="#e8c000" stroke="#000"/></svg><span style="font-size:13px">Please type your password to enter this site.</span></div>
+<label for="p">Password <input id="p" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" autofocus></label>
 <div class="row"><button class="b95" type="submit">OK</button></div>
 </form></div></div>
+
+<!-- 2. jk -->
+<div class="gate hide" id="s2"><div class="dlg" role="alertdialog" aria-labelledby="t2" aria-describedby="m2">
+<div class="title"><span id="t2">Message from webpage</span><div class="ctl"><i>x</i></div></div>
+<div class="body">
+<div class="msg"><svg class="icon" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="#fff" stroke="#000"/><rect x="14" y="13" width="4" height="12" fill="#000080"/><circle cx="16" cy="8.5" r="2.4" fill="#000080"/></svg><span id="m2">jk, no password ;)</span></div>
+<div class="row"><button class="b95" id="ok2" type="button">OK</button></div>
+</div></div></div>
+
+<!-- 3. Yeats stencil -->
+<div class="stage hide" id="s3">
+<button class="stencil" id="yeats" type="button" aria-label="W. B. Yeats, click to read a poem">
+<img src="yeats.jpg" alt="" onerror="this.parentNode.classList.add('noimg')">
+<span class="fallback">W.B.<br>YEATS</span>
+</button>
+<div class="cap">click me <span class="blink">_</span></div>
+</div>
+
+<!-- 4. poem -->
+<article class="poem hide" id="s4">
+<h1>The Lake Isle of Innisfree</h1>
+<p class="by">W. B. Yeats, 1890</p>
+<p>I will arise and go now, and go to Innisfree,<br>
+And a small cabin build there, of clay and wattles made;<br>
+Nine bean-rows will I have there, a hive for the honey-bee,<br>
+And live alone in the bee-loud glade.</p>
+<p>And I shall have some peace there, for peace comes dropping slow,<br>
+Dropping from the veils of the morning to where the cricket sings;<br>
+There midnight&rsquo;s all a glimmer, and noon a purple glow,<br>
+And evening full of the linnet&rsquo;s wings.</p>
+<p>I will arise and go now, for always night and day<br>
+I hear lake water lapping with low sounds by the shore;<br>
+While I stand on the roadway, or on the pavements grey,<br>
+I hear it in the deep heart&rsquo;s core.</p>
+<p class="src">Public domain. <a href="#" id="again">&larr; back to Yeats</a></p>
+</article>
+
 </div>
 <div class="status"><span id="st">Locked</span><span>Internet zone</span></div>
 </div>
 
 <script>
 {
-const D={"s":"jR4JsIQ73Uds/T0Jh+8q0A==","v":"W/ZjGn0bl6oA6DrI","c":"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","i":300000};
-const b=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
-document.getElementById('pw').addEventListener('submit',async e=>{e.preventDefault();
- const err=document.getElementById('err');err.textContent='Checking…';
- try{const k0=await crypto.subtle.importKey('raw',new TextEncoder().encode(document.getElementById('p').value.trim().toLowerCase()),'PBKDF2',false,['deriveKey']);
- const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b(D.s),iterations:D.i,hash:'SHA-256'},k0,{name:'AES-GCM',length:256},false,['decrypt']);
- const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b(D.v)},k,b(D.c));
- document.getElementById('view').innerHTML=new TextDecoder().decode(pt);document.getElementById('st').textContent='Done';
- }catch(x){err.textContent='Incorrect password. Please try again.'}});
+const $=id=>document.getElementById(id);
+const screens=['s1','s2','s3','s4'];
+const meta={
+ s1:['Locked','http://www.jacklehane.com/','Jack Lehane'],
+ s2:['Locked','http://www.jacklehane.com/','Jack Lehane'],
+ s3:['Done','http://www.jacklehane.com/yeats.html','W. B. Yeats'],
+ s4:['Done','http://www.jacklehane.com/innisfree.html','The Lake Isle of Innisfree']
+};
+let hist=['s1'];
+function show(id,push=true){
+ screens.forEach(s=>$(s).classList.toggle('hide',s!==id));
+ const [st,url,t]=meta[id];$('st').textContent=st;$('url').textContent=url;$('wt').textContent=t;
+ if(push&&hist[hist.length-1]!==id)hist.push(id);
+ const f={s1:'p',s2:'ok2',s3:'yeats'}[id];if(f)$(f).focus();
+}
+$('pw').addEventListener('submit',e=>{e.preventDefault();show('s2')});
+$('ok2').addEventListener('click',()=>show('s3'));
+$('yeats').addEventListener('click',()=>show('s4'));
+$('again').addEventListener('click',e=>{e.preventDefault();show('s3')});
+$('home').addEventListener('click',()=>{hist=['s1'];$('p').value='';show('s1',false)});
+$('back').addEventListener('click',()=>{if(hist.length>1){hist.pop();show(hist[hist.length-1],false)}});
 }
 </script>
-
 </body></html>
