@@ -42,7 +42,7 @@ async function open_(code){
   const pass=code.toLowerCase().replace(/[^a-z0-9]/g,'');
   if(!pass){$('f').hidden=false;$('msg').textContent='';return}
   $('msg').textContent='Opening…';let d;
-  try{const r=await fetch('data-4cdc097e49.bin');if(!r.ok)throw 0;d=new Uint8Array(await r.arrayBuffer())}
+  try{const r=await fetch('data-6fb1d0f318.bin');if(!r.ok)throw 0;d=new Uint8Array(await r.arrayBuffer())}
   catch(e){$('f').hidden=false;$('msg').textContent='The page could not load. Check your connection and try again.';return}
   try{
     const m=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveKey']);
@@ -53,7 +53,7 @@ async function open_(code){
     }
     const c=await crypto.subtle.importKey('raw',ck,'AES-GCM',false,['decrypt']);
     const p=await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(228,240)},c,d.slice(240));
-    $('app').innerHTML=new TextDecoder().decode(p);$('gate').remove();base=pass;show();
+    $('app').innerHTML=new TextDecoder().decode(p);$('gate').remove();base=pass;document.querySelectorAll('[data-until]').forEach(e=>{if(Date.now()>+e.dataset.until){e.remove();document.querySelectorAll('a.buy').forEach(l=>l.href=l.href.replace(encodeURIComponent(', or pickup in New York or Berlin').replace(/%2C/,'%2C'),''))}});show();
   }catch(e){$('f').hidden=false;$('msg').textContent='That code did not work. Ask Jack for the link.'}
 }
 $('f').addEventListener('submit',e=>{e.preventDefault();open_($('c').value)});
