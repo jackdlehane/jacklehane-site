@@ -42,7 +42,7 @@ async function open_(code){
   const pass=code.toLowerCase().replace(/[^a-z0-9]/g,'');
   if(!pass){$('f').hidden=false;$('msg').textContent='';return}
   $('msg').textContent='Opening…';let d;
-  try{const r=await fetch('data-6fb1d0f318.bin');if(!r.ok)throw 0;d=new Uint8Array(await r.arrayBuffer())}
+  try{const r=await fetch('data-9e6778aae3.bin');if(!r.ok)throw 0;d=new Uint8Array(await r.arrayBuffer())}
   catch(e){$('f').hidden=false;$('msg').textContent='The page could not load. Check your connection and try again.';return}
   try{
     const m=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveKey']);
