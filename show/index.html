@@ -42,7 +42,7 @@ async function open_(code){
   const pass=code.toLowerCase().replace(/[^a-z0-9]/g,'');
   if(!pass){$('f').hidden=false;$('msg').textContent='';return}
   $('msg').textContent='Opening…';let d;
-  try{const r=await fetch('data-d461ec19cb.bin');if(!r.ok)throw 0;d=new Uint8Array(await r.arrayBuffer())}
+  try{const r=await fetch('data-f48fd0cffc.bin');if(!r.ok)throw 0;d=new Uint8Array(await r.arrayBuffer())}
   catch(e){$('f').hidden=false;$('msg').textContent='The page could not load. Check your connection and try again.';return}
   try{
     const m=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveKey']);
@@ -53,7 +53,7 @@ async function open_(code){
     }
     const c=await crypto.subtle.importKey('raw',ck,'AES-GCM',false,['decrypt']);
     const p=await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(228,240)},c,d.slice(240));
-    $('app').innerHTML=new TextDecoder().decode(p);$('gate').remove();base=pass;if(Date.now()>1798995600000)document.querySelectorAll('a[data-late]').forEach(l=>l.href=l.dataset.late);show();
+    $('app').innerHTML=new TextDecoder().decode(p);$('gate').remove();base=pass;document.querySelectorAll('.sw').forEach(w=>{const v=w.querySelector('.im'),d=[...w.querySelectorAll('button')];d.forEach((x,i)=>x.onclick=()=>v.scrollTo({left:i*v.clientWidth,behavior:'smooth'}));v.addEventListener('scroll',()=>{const n=Math.round(v.scrollLeft/v.clientWidth);d.forEach((x,i)=>i===n?x.setAttribute('aria-current','true'):x.removeAttribute('aria-current'))},{passive:true})});if(Date.now()>1798995600000)document.querySelectorAll('a[data-late]').forEach(l=>l.href=l.dataset.late);show();
   }catch(e){$('f').hidden=false;$('msg').textContent='That code did not work. Ask Jack for the link.'}
 }
 $('f').addEventListener('submit',e=>{e.preventDefault();open_($('c').value)});
