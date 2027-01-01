@@ -22,11 +22,27 @@ body{margin:0;background:#fff;color:#111;font:16px/1.4 Inter,"Helvetica Neue",He
 <div id="app"></div>
 <script>
 const $=i=>document.getElementById(i);
+let base='',sy=0,cur='';
+const part=()=>{const h=decodeURIComponent(location.hash.slice(1)).split('/');return[h[0],h[1]||'']};
+function show(){
+  const S=[...document.querySelectorAll('section[data-k]')];if(!S.length)return;
+  const k=part()[1],i=S.findIndex(x=>x.dataset.k===k),m=document.querySelector('main'),on=i>=0,was=cur;
+  if(!was&&on)sy=window.__y||0;cur=on?k:'';
+  m.classList.toggle('one',on);S.forEach((x,n)=>x.classList.toggle('on',n===i));
+  document.querySelectorAll('main nav').forEach(n=>n.hidden=!on);
+  document.querySelectorAll('a[data-go]').forEach(a=>a.href='#'+base+(a.dataset.go?'/'+a.dataset.go:''));
+  if(on){const n=S.length;$('pv').href='#'+base+'/'+S[(i+n-1)%n].dataset.k;$('nx').href='#'+base+'/'+S[(i+1)%n].dataset.k}
+  document.title=on?S[i].dataset.t+' | Jack Lehane':'Jack Lehane';
+  scrollTo(0,on?0:(was?sy:0));
+}
+addEventListener('scroll',()=>{if(!cur)window.__y=scrollY},{passive:true});
+addEventListener('hashchange',show);
+if('scrollRestoration'in history)history.scrollRestoration='manual';
 async function open_(code){
   const pass=code.toLowerCase().replace(/[^a-z0-9]/g,'');
   if(!pass){$('f').hidden=false;$('msg').textContent='';return}
   $('msg').textContent='Opening…';let d;
-  try{const r=await fetch('data-354792bb8f.bin');if(!r.ok)throw 0;d=new Uint8Array(await r.arrayBuffer())}
+  try{const r=await fetch('data-5e9e2bd0fa.bin');if(!r.ok)throw 0;d=new Uint8Array(await r.arrayBuffer())}
   catch(e){$('f').hidden=false;$('msg').textContent='The page could not load. Check your connection and try again.';return}
   try{
     const m=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveKey']);
@@ -37,9 +53,9 @@ async function open_(code){
     }
     const c=await crypto.subtle.importKey('raw',ck,'AES-GCM',false,['decrypt']);
     const p=await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(228,240)},c,d.slice(240));
-    $('app').innerHTML=new TextDecoder().decode(p);$('gate').remove();
+    $('app').innerHTML=new TextDecoder().decode(p);$('gate').remove();base=pass;show();
   }catch(e){$('f').hidden=false;$('msg').textContent='That code did not work. Ask Jack for the link.'}
 }
 $('f').addEventListener('submit',e=>{e.preventDefault();open_($('c').value)});
-open_(decodeURIComponent(location.hash.slice(1)));
+open_(part()[0]);
 </script></body></html>
