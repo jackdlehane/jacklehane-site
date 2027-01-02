@@ -22,7 +22,7 @@ body{margin:0;background:#fff;color:#111;font:16px/1.4 Inter,"Helvetica Neue",He
 <div id="app"></div>
 <script>
 const $=i=>document.getElementById(i);
-const MINE='data-39a42f8ccc.bin';let chk=0;
+const MINE='data-d28280f027.bin';let chk=0;
 async function fresh(){
   if(Date.now()-chk<4000)return false;chk=Date.now();
   try{
@@ -54,7 +54,7 @@ async function open_(code){
   const pass=code.toLowerCase().replace(/[^a-z0-9]/g,'');
   if(!pass){$('f').hidden=false;$('msg').textContent='';return}
   $('msg').textContent='Opening…';let d;
-  try{const r=await fetch('data-39a42f8ccc.bin');if(!r.ok)throw 0;d=new Uint8Array(await r.arrayBuffer())}
+  try{const r=await fetch('data-d28280f027.bin');if(!r.ok)throw 0;d=new Uint8Array(await r.arrayBuffer())}
   catch(e){$('f').hidden=false;$('msg').textContent='The page could not load. Check your connection and try again.';return}
   try{
     const m=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveKey']);
